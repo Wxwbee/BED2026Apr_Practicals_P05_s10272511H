@@ -1,0 +1,14 @@
+In Part A, I learned how REST APIs let us interact with data in a clear and organized way. 
+I saw how each HTTP method has its own role: GET for reading, POST for adding, PUT for updating, 
+and DELETE for removing. One tricky part was making sure the right IDs were used when updating or deleting items.
+
+Q&A
+Why use POST for creating resources and PUT for updating?
+
+POST is used to create because the server adds something new and often generates its own ID.
+
+PUT is used to update because it changes an existing item that already has an ID.
+
+What status code should be returned when attempting to update a non-existent resource?
+
+The correct response is 404 Not Found, since the item you’re trying to update doesn’t exist.

@@ -1,0 +1,41 @@
+Key Elements in the API
+app.use(express.json())  
+This middleware allows Express to automatically parse incoming request bodies that are in JSON format. Without it, data sent in requests would not be accessible as JavaScript objects.
+
+req.body  
+Holds the data sent in the body of a request. For example, when creating a new food with POST /foods, the JSON { "name": "Apple", "calories": 95 } is available through req.body.
+
+req.query  
+Contains query string parameters from the URL. For instance, /foods?limit=5 would make req.query.limit equal to "5". This is often used for filtering or pagination.
+
+req.params.id  
+Captures values from the URL path. For example, /foods/123 would make req.params.id equal to "123". This is how you identify which specific resource to update or delete.
+
+HTTP Methods and CRUD
+REST APIs use different HTTP methods to map directly to CRUD operations:
+
+GET → Read: Retrieve data (e.g., list all foods or get one food).
+
+POST → Create: Add a new resource (e.g., create a food item).
+
+PUT → Update: Modify an existing resource (e.g., change the calories of a food).
+
+DELETE → Delete: Remove a resource (e.g., delete a food by ID).
+
+This separation makes APIs predictable and easy to use, since each method has a clear purpose.
+
+Common HTTP Status Codes
+200 OK  
+The request succeeded. Used when data is successfully retrieved or updated.
+
+201 Created  
+A new resource was successfully created. Typically returned after a POST.
+
+400 Bad Request  
+The request was invalid, often because required data is missing or incorrectly formatted. For example, trying to create a food without a name.
+
+404 Not Found  
+The requested resource doesn’t exist. For example, trying to update or delete a food with an ID that isn’t in the list.
+
+500 Internal Server Error  
+Something went wrong on the server side, such as a bug or unexpected crash. This signals that the problem isn’t with the client’s request but with the server’s handling.
